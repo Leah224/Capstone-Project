@@ -110,3 +110,106 @@ A **local JSON dataset** or custom API may be used for caching data and offline 
 -Planet comparison feature
 -“Daily Space Fact” widget from NASA’s APOD API
 -Light/dark mode toggle
+
+### UPDATED FLOW CHART AND NEW FEATURES!
+
+🌠 New Feature: Birthday Input + Horoscope System
+
+Users can optionally enter their birthday, and the app will determine their zodiac sign and return:
+
+Their daily horoscope
+
+Personality traits
+
+Element (Fire, Earth, Air, Water)
+
+Symbol & mythology
+
+Compatibility info
+
+All horoscope data will be fetched from your MongoDB database through a custom Express route.
+
+## Updated Flow Chart 
+Home Page
+   │
+   ▼
+ Split: Astronomy Section
+         Astrology Section       
+
+   │                                 │
+   ▼                                 ▼
+Astronomy: Browse Planets         Astrology: Enter Birthday
+   │                                 │
+   ▼                                 ▼
+Planet Details Page               Birthday Input (Date Picker)
+   │                                 │
+   ▼                                 ▼
+Save to Favorites                 API Request: /api/horoscope
+   │                                 │
+   ▼                                 ▼
+Favorites Page                     Backend Determines Zodiac Sign
+                                      │
+                                      ▼
+                               Lookup in MongoDB
+                                      │
+                                      ▼
+                              Return Horoscope Data
+                                      │
+                                      ▼
+                             Horoscope Display Page
+                           - Sign & Date Range
+                           - Daily Message
+                           - Traits & Compatibility
+
+
+## Updated database schema
+
+## Database Schema
+
+```js
+// users collection
+{
+  _id: ObjectId,
+  username: String,
+  email: String,
+  passwordHash: String,
+  birthday: String,     // NEW: "YYYY-MM-DD"
+  zodiacSign: String,   // NEW: cache for speed ("Aries")
+  createdAt: Date
+}
+
+// planets collection
+{
+  _id: ObjectId,
+  name: String,
+  description: String,
+  distanceFromSun: Number,
+  radius: Number,
+  gravity: Number,
+  imageUrl: String
+}
+
+
+// favorites collection
+{
+  _id: ObjectId,
+  userId: ObjectId,
+  planetId: ObjectId,
+  savedAt: Date
+}
+
+//horoscope collection
+{
+  _id: ObjectId,
+  sign: String,
+  startDate: String,
+  endDate: String,
+  element: String,
+  symbol: String,
+  personality: String,
+  dailyHoroscope: String,
+  compatibility: [String]
+}
+
+
+``` 
