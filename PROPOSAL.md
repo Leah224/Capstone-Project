@@ -127,7 +127,7 @@ Symbol & mythology
 
 Compatibility info
 
-All horoscope data will be fetched from your MongoDB database through a custom Express route.
+All horoscope data will be fetched from my database through a custom Express route.
 
 ## Updated Flow Chart 
 Home Page
@@ -150,7 +150,7 @@ Save to Favorites                 API Request: /api/horoscope
 Favorites Page                     Backend Determines Zodiac Sign
                                       │
                                       ▼
-                               Lookup in MongoDB
+                               Lookup in api
                                       │
                                       ▼
                               Return Horoscope Data
